@@ -1,24 +1,47 @@
-# Flutter Project
+# Dhanvantari – AI Health Assistant
 
 ## Description
-This is a starter template for a Flutter project. It provides a basic structure for building a mobile application using Flutter.
+The Dhanvantari Health Bot combines AI and healthcare to provide a digital health companion capable of assisting users during medical emergencies or daily health tracking.
 
-## Setup Instructions
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/abhi-ram19/flutter-project.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd flutter-project
-   ```
-3. Install the dependencies:
-   ```bash
-   flutter pub get
-   ```
+##Features in the Flutter App
+🏠 Home Page
 
-## Usage Example
-To run the app, use the following command:
-```bash
-flutter run
-```
+Displays app logo and tagline — “Your AI Health Assistant”
+
+Clean, professional teal theme.
+
+“Get Started” button navigates to the dashboard.
+
+📱 Dashboard
+
+Contains bottom navigation bar with two main tabs:
+
+Features
+
+Profile
+
+💡 Features Page
+
+Displays Dhanvantari’s key AI-powered modules:
+
+🩹 First Aid Guide – Get instant guidance for 25+ common emergencies.
+
+🏥 Nearby Hospitals – Quickly find nearby hospitals.
+
+⏰ Medication Reminder – Set reminders to take medications on time.
+
+💬 Health Chatbot – Ask health-related questions and get instant AI answers.
+
+Each feature is displayed in a clean, card-based layout.
+
+👤 Profile Page
+
+Displays user health information such as:
+
+Name, Email, Health ID
+
+Age, Gender, Blood Group
+
+Last Checkup Date, Active Since, Login ID
+
+Includes an “Update Profile” button with a smooth Snackbar confirmation message.
