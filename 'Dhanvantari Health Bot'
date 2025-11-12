@@ -1,0 +1,286 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(const DhanvantariApp());
+
+class DhanvantariApp extends StatelessWidget {
+  const DhanvantariApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Dhanvantari Health Bot',
+      theme: ThemeData(primarySwatch: Colors.teal, useMaterial3: true),
+      home: const HomePage(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.teal.shade50,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 60,
+                backgroundColor: Colors.teal.shade100,
+                child: const Icon(
+                  Icons.health_and_safety,
+                  size: 70,
+                  color: Colors.teal,
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Dhanvantari',
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.teal,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Your AI Health Assistant',
+                style: TextStyle(fontSize: 18, color: Colors.black54),
+              ),
+              const SizedBox(height: 25),
+              const Text(
+                'Get instant health help — from first aid guidance to nearby hospitals, '
+                'medication reminders, and smart wellness tips — all in one AI-powered Telegram bot.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.black87,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 30),
+              ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const DashboardPage()),
+                  );
+                },
+                icon: const Icon(Icons.play_arrow),
+                label: const Text('Get Started'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.teal,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 15,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// Dashboard with Bottom Navigation
+class DashboardPage extends StatefulWidget {
+  const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = [const FeaturesPage(), const ProfilePage()];
+
+  void _onItemTapped(int index) {
+    setState(() => _selectedIndex = index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          _selectedIndex == 0 ? 'Dhanvantari Features' : 'Your Health Profile',
+        ),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+      ),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white,
+        selectedItemColor: Colors.teal,
+        unselectedItemColor: Colors.black54,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard),
+            label: 'Features',
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+}
+
+// Features Page
+class FeaturesPage extends StatelessWidget {
+  const FeaturesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final features = [
+      {
+        'icon': Icons.healing,
+        'title': 'First Aid Guide',
+        'desc': 'Get instant first aid help for 25+ common emergencies.',
+      },
+      {
+        'icon': Icons.local_hospital,
+        'title': 'Nearby Hospitals',
+        'desc': 'Find the nearest hospitals in your area quickly.',
+      },
+      {
+        'icon': Icons.alarm,
+        'title': 'Medication Reminder',
+        'desc': 'Set reminders for your daily medications.',
+      },
+      {
+        'icon': Icons.chat,
+        'title': 'Health Chatbot',
+        'desc': 'Ask health queries and get instant AI-based responses.',
+      },
+    ];
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: features.length,
+      itemBuilder: (context, index) {
+        final f = features[index];
+        return Card(
+          elevation: 3,
+          margin: const EdgeInsets.symmetric(vertical: 10),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ListTile(
+            leading: CircleAvatar(
+              radius: 28,
+              backgroundColor: Colors.teal.shade100,
+              child: Icon(f['icon'] as IconData, color: Colors.teal, size: 28),
+            ),
+            title: Text(
+              f['title'] as String,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            ),
+            subtitle: Text(f['desc'] as String),
+          ),
+        );
+      },
+    );
+  }
+}
+
+// Profile Page
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.teal.shade50,
+      padding: const EdgeInsets.all(20),
+      child: ListView(
+        children: [
+          const SizedBox(height: 20),
+          CircleAvatar(
+            radius: 50,
+            backgroundColor: Colors.teal.shade100,
+            child: const Icon(Icons.person, color: Colors.teal, size: 60),
+          ),
+          const SizedBox(height: 15),
+          const Text(
+            'Abhiram Kotipam',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: Colors.teal,
+            ),
+          ),
+          const SizedBox(height: 5),
+          const Text(
+            'abhiram@dhanvantari.ai',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54, fontSize: 15),
+          ),
+          const SizedBox(height: 25),
+
+          // Info Cards
+          _buildInfoTile(Icons.badge, 'Health ID', 'DHN-2025-AI-001'),
+          _buildInfoTile(Icons.person_outline, 'Age', '20 Years'),
+          _buildInfoTile(Icons.male, 'Gender', 'Male'),
+          _buildInfoTile(Icons.bloodtype, 'Blood Group', 'B+'),
+          _buildInfoTile(Icons.calendar_today, 'Last Checkup', '10 Nov 2025'),
+          _buildInfoTile(Icons.access_time, 'Active Since', 'Jan 2025'),
+          _buildInfoTile(Icons.login, 'Login ID', 'abhiram_ai_dhn'),
+
+          const SizedBox(height: 30),
+          ElevatedButton.icon(
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Profile updated successfully!'),
+                  backgroundColor: Colors.teal,
+                ),
+              );
+            },
+            icon: const Icon(Icons.edit),
+            label: const Text('Update Profile'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.teal,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoTile(IconData icon, String title, String value) {
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: ListTile(
+        leading: Icon(icon, color: Colors.teal),
+        title: Text(
+          title,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        ),
+        subtitle: Text(value),
+      ),
+    );
+  }
+}
